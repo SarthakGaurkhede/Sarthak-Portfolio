@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sarthakgaurkhede.netlify.app/sitemap.xml

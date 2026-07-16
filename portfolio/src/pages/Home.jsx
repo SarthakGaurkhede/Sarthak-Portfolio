@@ -4,21 +4,8 @@ import { Link } from '../lib/router.jsx';
 import Reveal from '../components/Reveal.jsx';
 import AnimatedCounter from '../components/AnimatedCounter.jsx';
 import Hero from '../components/Hero.jsx';
+import Lanyard from '../components/Lanyard.jsx';
 import { stats, pillars, techOrbit, shipPanels, person } from '../data/content.js';
-
-// Polaroid-style continuous drift: moves left, then left-to-right, forever.
-const driftLoop = {
-  x: [0, -60, -20, 40, 60, 20, 0],
-  y: [0, 8, 12, 4, -8, -12, 0],
-  rotate: [-8, -12, -14, -9, -2, -5, -8],
-  transition: {
-    duration: 14,
-    ease: [0.45, 0, 0.55, 1],
-    times: [0, 0.16, 0.33, 0.5, 0.66, 0.83, 1],
-    repeat: Infinity,
-    repeatType: 'loop',
-  },
-};
 
 export default function Home({ onHeroProgress }) {
   return (
@@ -50,25 +37,21 @@ export default function Home({ onHeroProgress }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-lg items-start">
           {/* Polaroid photo card — animates in with slideLeft */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 0.22] }}
-            className="lg:sticky lg:top-24 flex justify-center lg:justify-start lg:ml-10"
-          >
-            <motion.div
-              animate={driftLoop}
-              className="bg-white p-3 pb-6 rounded-md shadow-2xl shadow-black/40 max-w-sm w-full"
-            >
-              <div className="rounded-sm overflow-hidden aspect-[3/4] bg-surface-variant">
-                <img
-                  src={person.photo}
-                  alt={person.fullName}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </motion.div>
-          </motion.div>
+  initial={{ opacity: 0, scale: 0.9 }}
+  whileInView={{ opacity: 1, scale: 1 }}
+  viewport={{ once: true }}
+  transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 0.22] }}
+  className="lg:sticky lg:top-24 flex justify-center lg:justify-start lg:ml-10 h-[600px] w-full"
+>
+  <Lanyard
+  position={[0, 0, 10]}
+  gravity={[0, -40, 0]}
+  frontImage={person.photo}
+  backImage={person.photo}
+  imageFit="cover"
+  lanyardWidth={1}
+/>
+</motion.div>
 
           <div className="space-y-md">
             {pillars.map((p, i) => (
